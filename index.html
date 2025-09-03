@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LittleTrack - Tracking Little Ones Toward Big Futures</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-child"></i>
+                <span>LittleTrack</span>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="profile-btn" onclick="showProfile()">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Dashboard (Default) -->
+            <div class="dashboard home-dashboard active" id="homeDashboard">
+                <div class="welcome-section">
+                    <div class="welcome-avatar">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h1>Hello, Little Explorer! 👋</h1>
+                    <p>Ready for today's adventure?</p>
+                    <div class="daily-streak">
+                        <i class="fas fa-fire"></i>
+                        <span>5 Day Streak!</span>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <div class="section-header">
+                        <i class="fas fa-clock"></i>
+                        <h3>Next Challenge in:</h3>
+                    </div>
+                    <div class="countdown-timer">
+                        <div class="time-unit">
+                            <span class="time-value" id="hours">02</span>
+                            <span class="time-label">Hours</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-value" id="minutes">45</span>
+                            <span class="time-label">Minutes</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Game Cards -->
+                <div class="game-grid">
+                    <div class="game-card" onclick="playGame('math')">
+                        <div class="game-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Math Games</h3>
+                        <p>Fun number challenges!</p>
+                        <div class="game-badge">
+                            <i class="fas fa-star"></i>
+                            <span>Addition • Subtraction</span>
+                        </div>
+                    </div>
+
+                    <div class="game-card" onclick="playGame('puzzle')">
+                        <div class="game-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Puzzle Games</h3>
+                        <p>Solve brain teasers!</p>
+                        <div class="game-badge">
+                            <i class="fas fa-brain"></i>
+                            <span>Logic • Memory</span>
+                        </div>
+                    </div>
+
+                    <div class="game-card" onclick="playGame('art')">
+                        <div class="game-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Art & Colors</h3>
+                        <p>Create and learn!</p>
+                        <div class="game-badge">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>Colors • Shapes</span>
+                        </div>
+                    </div>
+
+                    <div class="game-card" onclick="playGame('science')">
+                        <div class="game-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Science Games</h3>
+                        <p>Explore the world!</p>
+                        <div class="game-badge">
+                            <i class="fas fa-atom"></i>
+                            <span>Nature • Experiments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mood Tracker -->
+                <div class="mood-section">
+                    <div class="section-header">
+                        <i class="fas fa-smile"></i>
+                        <h3>How are you feeling today?</h3>
+                    </div>
+                    <div class="mood-options">
+                        <div class="mood-option" onclick="selectMood('happy')">
+                            <span class="mood-emoji">😊</span>
+                            <span class="mood-text">Happy</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood('excited')">
+                            <span class="mood-emoji">🤩</span>
+                            <span class="mood-text">Excited</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood('curious')">
+                            <span class="mood-emoji">🤔</span>
+                            <span class="mood-text">Curious</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood('tired')">
+                            <span class="mood-emoji">😴</span>
+                            <span class="mood-text">Tired</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="achievements-section">
+                    <div class="section-header">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Recent Achievements</h3>
+                    </div>
+                    <div class="achievements-grid">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="achievement-details">
+                                <h4>Math Master</h4>
+                                <p>Completed 10 math games</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <div class="achievement-details">
+                                <h4>Puzzle Champion</h4>
+                                <p>Solved 15 puzzles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Dashboard -->
+            <div class="dashboard videos-dashboard" id="videosDashboard">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-play-circle"></i> Educational Videos</h2>
+                    <p>Safe, fun content for little learners</p>
+                </div>
+
+                <!-- Video Categories -->
+                <div class="video-categories">
+                    <div class="category-tabs">
+                        <button class="category-tab active" onclick="switchCategory('all')">
+                            <i class="fas fa-globe"></i>
+                            <span>All</span>
+                        </button>
+                        <button class="category-tab" onclick="switchCategory('science')">
+                            <i class="fas fa-flask"></i>
+                            <span>Science</span>
+                        </button>
+                        <button class="category-tab" onclick="switchCategory('math')">
+                            <i class="fas fa-calculator"></i>
+                            <span>Math</span>
+                        </button>
+                        <button class="category-tab" onclick="switchCategory('nature')">
+                            <i class="fas fa-leaf"></i>
+                            <span>Nature</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Grid -->
+                <div class="video-grid">
+                    <div class="video-card" onclick="playVideo('heart')">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-heartbeat"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>How the Heart Works</h4>
+                            <p>Learn about your amazing heart!</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 5 min</span>
+                                <span><i class="fas fa-eye"></i> 2.1K views</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('plants')">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-seedling"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>Plant Life Cycle</h4>
+                            <p>From seed to beautiful plant</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 4 min</span>
+                                <span><i class="fas fa-eye"></i> 1.8K views</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('solar')">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-sun"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>Solar System Facts</h4>
+                            <p>Explore the planets!</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 6 min</span>
+                                <span><i class="fas fa-eye"></i> 3.2K views</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('animals')">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-paw"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>Amazing Animals</h4>
+                            <p>Discover wildlife wonders</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 7 min</span>
+                                <span><i class="fas fa-eye"></i> 2.5K views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Child Profile Dashboard -->
+            <div class="dashboard profile-dashboard" id="profileDashboard">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2>Little Explorer</h2>
+                        <p>Age: 7 • Level: 12</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number">156</span>
+                                <span class="stat-label">Games Played</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">23</span>
+                                <span class="stat-label">Achievements</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">89</span>
+                                <span class="stat-label">Videos Watched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Child's Progress Overview -->
+                <div class="progress-overview">
+                    <div class="section-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>My Progress This Week</h3>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">Games Completed</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">45m</span>
+                                <span class="stat-label">Screen Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Videos Watched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Child's Recent Activities -->
+                <div class="recent-activities">
+                    <div class="section-header">
+                        <i class="fas fa-history"></i>
+                        <h3>My Recent Activities</h3>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Math Game Completed</h4>
+                                <p>Score: 85% • 2 minutes ago</p>
+                            </div>
+                            <div class="activity-badge">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Puzzle Game</h4>
+                            <p>Level 5 completed • 15 minutes ago</p>
+                            </div>
+                            <div class="activity-badge">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Educational Video</h4>
+                                <p>"How the Heart Works" • 1 hour ago</p>
+                            </div>
+                            <div class="activity-badge">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Switch to Parent Dashboard Button -->
+                <div class="parent-switch-section">
+                    <button class="parent-switch-btn" onclick="showParentLogin()">
+                        <i class="fas fa-users"></i>
+                        <span>Switch to Parent Dashboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parent Dashboard -->
+            <div class="dashboard parent-dashboard" id="parentDashboard">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-users"></i> Parent Dashboard</h2>
+                    <p>Monitor your child's progress and growth</p>
+                </div>
+
+                <!-- Child Progress Overview -->
+                <div class="progress-overview">
+                    <div class="section-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Child's Progress This Week</h3>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">85%</span>
+                                <span class="stat-label">Game Score</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">45m</span>
+                                <span class="stat-label">Screen Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Videos Watched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Theme Selection -->
+                <div class="career-section">
+                    <div class="section-header">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Career Theme for Videos</h3>
+                    </div>
+                    <div class="career-options">
+                        <div class="career-option active" onclick="selectCareer('doctor')">
+                            <div class="career-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <span>Doctor</span>
+                        </div>
+                        <div class="career-option" onclick="selectCareer('engineer')">
+                            <div class="career-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <span>Engineer</span>
+                        </div>
+                        <div class="career-option" onclick="selectCareer('police')">
+                            <div class="career-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span>Police</span>
+                        </div>
+                        <div class="career-option" onclick="selectCareer('software')">
+                            <div class="career-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <span>Software</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mood Trends -->
+                <div class="mood-trends">
+                    <div class="section-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Child's Mood Trends (This Week)</h3>
+                    </div>
+                    <div class="mood-chart">
+                        <div class="chart-bar" style="height: 60%;" data-mood="Happy"></div>
+                        <div class="chart-bar" style="height: 80%;" data-mood="Excited"></div>
+                        <div class="chart-bar" style="height: 40%;" data-mood="Curious"></div>
+                        <div class="chart-bar" style="height: 70%;" data-mood="Happy"></div>
+                        <div class="chart-bar" style="height: 90%;" data-mood="Excited"></div>
+                        <div class="chart-bar" style="height: 50%;" data-mood="Tired"></div>
+                        <div class="chart-bar" style="height: 75%;" data-mood="Happy"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <div class="section-header">
+                        <i class="fas fa-history"></i>
+                        <h3>Child's Recent Activities</h3>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Math Game Completed</h4>
+                                <p>Score: 85% • 2 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Puzzle Game</h4>
+                                <p>Level 5 completed • 15 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Educational Video</h4>
+                                <p>"How the Heart Works" • 1 hour ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Switch Back to Child Dashboard -->
+                <div class="child-switch-section">
+                    <button class="child-switch-btn" onclick="switchToChild()">
+                        <i class="fas fa-child"></i>
+                        <span>Back to Child Dashboard</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('videos')">
+                <i class="fas fa-play-circle"></i>
+                <span>Videos</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Quiz Screen (Shows when time runs out) -->
+        <div class="modal" id="quizModal">
+            <div class="modal-content quiz-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-brain"></i> Time for a Quiz! 🧠</h2>
+                    <button class="close-btn" onclick="closeModal('quizModal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="quiz-question">
+                    <h3>What is 7 + 5?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="selectAnswer('A')">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">10</span>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer('B')">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">11</span>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer('C')">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">12</span>
+                        </button>
+                        <button class="quiz-option" onclick="selectAnswer('D')">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">13</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <span><i class="fas fa-list-ol"></i> Question 1 of 5</span>
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Physical Activity Screen (Shows when time runs out) -->
+        <div class="modal" id="physicalModal">
+            <div class="modal-content physical-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-running"></i> Time to Move! 💪</h2>
+                    <button class="close-btn" onclick="closeModal('physicalModal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="activity-challenge">
+                    <div class="challenge-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Jump Challenge!</h3>
+                    <p>Let's get moving and have fun!</p>
+                    <div class="challenge-counter">
+                        <span class="counter-label"><i class="fas fa-target"></i> Jumps Completed:</span>
+                        <span class="counter-value" id="jumpCounter">0</span>
+                        <span class="counter-target">/ 5</span>
+                    </div>
+                    <button class="challenge-btn" onclick="completeJump()">
+                        <i class="fas fa-plus"></i>
+                        Complete Jump
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Player Screen -->
+        <div class="modal" id="videoModal">
+            <div class="modal-content video-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-play-circle"></i> Learning Time! 📚</h2>
+                    <button class="close-btn" onclick="closeModal('videoModal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="video-player">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <h3>Safe YouTube Content</h3>
+                        <p>Educational videos curated for your child</p>
+                        <div class="video-suggestions">
+                            <div class="video-suggestion">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>How the Heart Works</span>
+                            </div>
+                            <div class="video-suggestion">
+                                <i class="fas fa-leaf"></i>
+                                <span>Plant Life Cycle</span>
+                            </div>
+                            <div class="video-suggestion">
+                                <i class="fas fa-star"></i>
+                                <span>Solar System Facts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Login Modal -->
+        <div class="modal" id="parentLoginModal">
+            <div class="modal-content login-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-lock"></i> Parent Access</h2>
+                    <button class="close-btn" onclick="closeModal('parentLoginModal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="login-form">
+                    <div class="login-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enter Parent Password</h3>
+                    <p>To access parent dashboard and settings</p>
+                    <div class="password-input">
+                        <input type="password" id="parentPassword" placeholder="Enter password" maxlength="4">
+                        <div class="password-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <button class="login-btn" onclick="verifyParentPassword()">
+                        <i class="fas fa-unlock"></i>
+                        Access Parent Dashboard
+                    </button>
+                    <p class="demo-note">Demo Password: 1234</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
